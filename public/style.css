@@ -1,0 +1,43 @@
+body {
+    background-color: beige;
+    margin: 0;
+}
+
+a:visited, a {
+    text-decoration: none;
+    color: black;
+}
+
+li {
+    list-style: none;
+    padding: 10px;
+}
+
+header {
+    width: 100%;
+    margin: 0;
+    background-color: aliceblue;
+}
+
+nav, nav ul {
+    display: flex;
+    flex-flow: row wrap;
+
+}
+
+main {
+    width: 75%;
+    margin: auto;
+}
+
+table, form {
+    margin: 20px;
+}
+
+table, td, th {
+    border: 1px solid black;
+}
+
+thead {
+    background-color: azure;
+}

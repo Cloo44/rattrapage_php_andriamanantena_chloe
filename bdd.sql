@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS rattrap_php2025 CHARSET utf8mb4;
+USE rattrap_php2025;
+
+CREATE TABLE IF NOT EXISTS users (
+	id_users INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+	firstname VARCHAR(50) NOT NULL,
+	lastname VARCHAR(50) NOT NULL,
+	email VARCHAR(50) NOT NULL UNIQUE,
+	`password` VARCHAR(100) NOT NULL
+)ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS note (
+	id_note INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    title VARCHAR(50) NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATE NOT NULL,
+    id_users INT
+)ENGINE = InnoDB;
+
+ALTER TABLE note
+	ADD CONSTRAINT fk_users
+    FOREIGN KEY (id_users)
+    REFERENCES users(id_users);
