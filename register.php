@@ -9,18 +9,13 @@
     $message = register();
 
     function register(): string {
-    //Test si le formulaire est submit
         if (isset($_POST["submit"])) {
-            //Test si les champs sont tous remplis
             if (!empty($_POST["firstname"]) && !empty($_POST["lastname"]) && !empty($_POST["email"]) && !empty($_POST["password"])) {
-                //Nettoyage
                 $firstname = sanitize($_POST["firstname"]);
                 $lastname = sanitize($_POST["lastname"]);
                 $email = sanitize($_POST["email"]);
                 $password = sanitize($_POST["password"]);
-                //test si le compte n'existe pas
                 if (!isUserByEmailExists($email)) {
-                    //hash du password
                     $hash = password_hash($password, PASSWORD_DEFAULT);
                     $user = [];
                     $user["firstname"] = $firstname;
@@ -28,12 +23,12 @@
                     $user["email"] = $email;
                     $user["password"] = $hash;
                     addUser($user);
-                    return "le compte " . $email . " a été ajouté en BDD";
+                    return "Le compte " . $email . " a été ajouté en BDD.";
                 } else {
-                    return "Le compte existe déja";
+                    return "Ce compte existe déja.";
                 }
             } else {
-                return "Veuillez remplir tous les champs de formulaire";
+                return "Veuillez remplir tous les champs de formulaire.";
             }
         }
     return "";
